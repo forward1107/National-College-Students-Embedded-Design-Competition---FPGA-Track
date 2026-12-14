@@ -1,0 +1,705 @@
+{
+  "scope": "Original-model reference regression only; current user-tuned defaults do not inherit these launch results",
+  "results": [
+    {
+      "KICKMS": 175,
+      "CKP": 36000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 968
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 984
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1002
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1012
+        }
+      ]
+    },
+    {
+      "KICKMS": 175,
+      "CKP": 36000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 964
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 979
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 997
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1007
+        }
+      ]
+    },
+    {
+      "KICKMS": 175,
+      "CKP": 40000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 968
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 1124
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1000
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1013
+        }
+      ]
+    },
+    {
+      "KICKMS": 175,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 963
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 979
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 996
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1006
+        }
+      ]
+    },
+    {
+      "KICKMS": 200,
+      "CKP": 36000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 975
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 749
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1011
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1022
+        }
+      ]
+    },
+    {
+      "KICKMS": 200,
+      "CKP": 36000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 970
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 705
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1007
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1018
+        }
+      ]
+    },
+    {
+      "KICKMS": 200,
+      "CKP": 40000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 975
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 777
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1017
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1114
+        }
+      ]
+    },
+    {
+      "KICKMS": 200,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 969
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 698
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1005
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1017
+        }
+      ]
+    },
+    {
+      "KICKMS": 225,
+      "CKP": 36000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 984
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 670
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1017
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1029
+        }
+      ]
+    },
+    {
+      "KICKMS": 225,
+      "CKP": 36000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 979
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 671
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1013
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1025
+        }
+      ]
+    },
+    {
+      "KICKMS": 225,
+      "CKP": 40000,
+      "CKD": 1900,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 984
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 665
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1106
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1120
+        }
+      ]
+    },
+    {
+      "KICKMS": 225,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 979
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 664
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1012
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1024
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "KICKMS": 150,
+    "CKP": 40000,
+    "CKD": 2200,
+    "cases": [
+      {
+        "full_model": false,
+        "initial_deg": 180.0,
+        "supply_v": 12,
+        "deadband_percent": 0,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 620,
+        "recovery_ms": 623,
+        "stable_tail_ms": 4999
+      },
+      {
+        "full_model": false,
+        "initial_deg": -175.0,
+        "supply_v": 12,
+        "deadband_percent": 3,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 970,
+        "recovery_ms": 609,
+        "stable_tail_ms": 4999
+      },
+      {
+        "full_model": false,
+        "initial_deg": 180.0,
+        "supply_v": 12,
+        "deadband_percent": 3,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 956,
+        "recovery_ms": 603,
+        "stable_tail_ms": 4999
+      },
+      {
+        "full_model": false,
+        "initial_deg": 180.0,
+        "supply_v": 10,
+        "deadband_percent": 3,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 1617,
+        "recovery_ms": 450,
+        "stable_tail_ms": 4999
+      },
+      {
+        "full_model": false,
+        "initial_deg": 180.0,
+        "supply_v": 10,
+        "deadband_percent": 3,
+        "effective_drive_factor": 0.01,
+        "expected_success": false,
+        "capture_ms": null,
+        "recovery_ms": null,
+        "stable_tail_ms": 0
+      },
+      {
+        "full_model": true,
+        "initial_deg": 180.0,
+        "supply_v": 12,
+        "deadband_percent": 3,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 986,
+        "recovery_ms": 612,
+        "stable_tail_ms": 4999
+      },
+      {
+        "full_model": true,
+        "initial_deg": -175.0,
+        "supply_v": 12,
+        "deadband_percent": 3,
+        "effective_drive_factor": 1,
+        "expected_success": true,
+        "capture_ms": 998,
+        "recovery_ms": 615,
+        "stable_tail_ms": 4999
+      }
+    ]
+  },
+  "hardware_tested": false,
+  "refinement": [
+    {
+      "KICKMS": 160,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 958
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 974
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 991
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1002
+        }
+      ]
+    },
+    {
+      "KICKMS": 165,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 960
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 976
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 992
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1003
+        }
+      ]
+    },
+    {
+      "KICKMS": 170,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 962
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 977
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 995
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1005
+        }
+      ]
+    },
+    {
+      "KICKMS": 175,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 963
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 979
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 996
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1006
+        }
+      ]
+    },
+    {
+      "KICKMS": 180,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 964
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 981
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 998
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1010
+        }
+      ]
+    },
+    {
+      "KICKMS": 185,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 967
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 983
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 999
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1012
+        }
+      ]
+    },
+    {
+      "KICKMS": 190,
+      "CKP": 40000,
+      "CKD": 2200,
+      "cases": [
+        {
+          "full": 0,
+          "initial": 180.0,
+          "capture_ms": 967
+        },
+        {
+          "full": 0,
+          "initial": -175.0,
+          "capture_ms": 792
+        },
+        {
+          "full": 1,
+          "initial": 180.0,
+          "capture_ms": 1002
+        },
+        {
+          "full": 1,
+          "initial": -175.0,
+          "capture_ms": 1013
+        }
+      ]
+    }
+  ],
+  "previous_exploratory_selection": {
+    "KICKMS": 160,
+    "CKP": 40000,
+    "CKD": 2200,
+    "cases": [
+      {
+        "full": 0,
+        "initial": 180.0,
+        "capture_ms": 958
+      },
+      {
+        "full": 0,
+        "initial": -175.0,
+        "capture_ms": 974
+      },
+      {
+        "full": 1,
+        "initial": 180.0,
+        "capture_ms": 991
+      },
+      {
+        "full": 1,
+        "initial": -175.0,
+        "capture_ms": 1002
+      }
+    ]
+  },
+  "final_regression": {
+    "duration_ms_per_case": 30000,
+    "fall_at_ms": 15000,
+    "fall_angle_deg": 40,
+    "fall_rod_speed_rad_s": 3,
+    "first_timer_starts": "SWING entry; calibration and D11 gesture delay excluded",
+    "recovery_timer_starts": "moving fall injection; includes loss confirmation",
+    "log_sha256": "071cba11ac087edf267e9d2be28631958288e2bbc42d4638a981d3cab6f8cf7a",
+    "input_sha256": {
+      "src/rotary_parameters.vh": "d335900fe3d094c38bfabadf570c3ea84dab69759d6dd0eb38522be8f6d905ca",
+      "src/ph_control.v": "ee9375b414093b74a75bbb2e60da5541869833347c945d114f22c6f22a154380",
+      "src/ph_encoder_velocity.v": "7f656038637d0b0121612f4c6af1b19fc4840ffe6cf9f853548aeb8dda4c2463",
+      "src/ph_lqr_balance.v": "0b2262dd8f9f3f1e895e8c6bfb5c97ec5a98d5fca4fb5d2445d2db4ae04ecaaa",
+      "sim/tb_l20_sampled.sv": "1426fc943222228d9571a40737b3a357e53c2a3f9c190a6a441c95f2f88fc7a9",
+      "tools/default_tuning.json": "abc1df23efdeccfb441264e40b4b31bd911c0d8601ee72e6409d9da996712cbb"
+    },
+    "limitations": [
+      "Inherited plant parameters are not physically identified.",
+      "10V stress launch exceeds 1second; 1percent drive times out.",
+      "These seven finite scenarios are not a physical or global stability certificate."
+    ]
+  },
+  "parameter_profile": "original_model_reference",
+  "reference_parameters": {
+    "KP": 32167,
+    "KD": 2441,
+    "KV": 1821,
+    "LKP": 3002,
+    "DZPWM": 1,
+    "LPWM": 35,
+    "PWM": 50,
+    "SLEW": 10,
+    "UPTRIM": -110,
+    "ABALPHA": 256,
+    "ABBETA": 32,
+    "VSHIFT": 3,
+    "GATE": 50,
+    "CAPA": 6,
+    "CAPV": 80,
+    "EXIT": 25,
+    "SWGAIN": 50,
+    "SWDAMP": 32,
+    "ECOEF": 150000,
+    "KICK": 50,
+    "KICKMS": 150,
+    "SWMS": 3000,
+    "RETRYMS": 600,
+    "EXITMS": 10,
+    "SWPWM": 50,
+    "TARGET": 100,
+    "CAPMS": 10,
+    "BRAKEA": 30,
+    "BRAKEV": 800,
+    "CATCHMS": 2000,
+    "KICKDIR": 0,
+    "BLINDMS": 40,
+    "SETA": 50,
+    "SETV": 5,
+    "SETW": 3,
+    "SETP": 2,
+    "SETMS": 1000,
+    "CAPW": 120,
+    "RETRIES": 0,
+    "AUTO": 1,
+    "SWPOS": 2048,
+    "SWLIM": 10,
+    "POSR": 2,
+    "CKP": 40000,
+    "CKD": 2200,
+    "EFILT": 1,
+    "EASHIFT": 3,
+    "EBSHIFT": 6
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "project": "test_lqr_AI_v22",
+  "based_on": "V19",
+  "release_profile": "user_tuned_defaults",
+  "hardware_tested": false,
+  "robust_certificate": false,
+  "validation_scope": "Exact requested defaults, unchanged control logic, boot/reset/UART persistence and FPGA implementation",
+  "nominal_linear_lyapunov_certificate": true,
+  "nominal_linear_certificates": [
+    {
+      "local_output_gain": 1.0,
+      "period_ms": 50,
+      "P_min_eigenvalue": 0.9999999999999991,
+      "decrease_min_eigenvalue": 0.9999999999986738
+    },
+    {
+      "local_output_gain": 1.2,
+      "period_ms": 50,
+      "P_min_eigenvalue": 0.9999999999999981,
+      "decrease_min_eigenvalue": 0.9999999999951478
+    }
+  ],
+  "defaults": {
+    "KP": 46000,
+    "KD": 2441,
+    "KV": 1821,
+    "LKP": 4000,
+    "DZPWM": 1,
+    "LPWM": 35,
+    "PWM": 50,
+    "SLEW": 10,
+    "UPTRIM": -220,
+    "ABALPHA": 256,
+    "ABBETA": 24,
+    "VSHIFT": 3,
+    "GATE": 50,
+    "CAPA": 6,
+    "CAPV": 80,
+    "EXIT": 25,
+    "SWGAIN": 50,
+    "SWDAMP": 32,
+    "ECOEF": 50000,
+    "KICK": 50,
+    "KICKMS": 150,
+    "SWMS": 3000,
+    "RETRYMS": 600,
+    "EXITMS": 10,
+    "SWPWM": 50,
+    "TARGET": 100,
+    "CAPMS": 10,
+    "BRAKEA": 30,
+    "BRAKEV": 800,
+    "CATCHMS": 2000,
+    "KICKDIR": 0,
+    "BLINDMS": 40,
+    "SETA": 50,
+    "SETV": 5,
+    "SETW": 3,
+    "SETP": 2,
+    "SETMS": 1000,
+    "CAPW": 120,
+    "RETRIES": 0,
+    "AUTO": 1,
+    "SWPOS": 2048,
+    "SWLIM": 10,
+    "POSR": 2,
+    "CAPVC": 8000,
+    "CAPWC": 12000,
+    "BRAKEVC": 80000,
+    "SETVC": 500,
+    "SETWC": 300,
+    "CKP": 40000,
+    "CKD": 2200,
+    "EFILT": 1,
+    "EASHIFT": 3,
+    "EBSHIFT": 8
+  },
+  "ideal_radius": 0.9986131318611616,
+  "nominal_sampled": [
+    {
+      "local_output_gain": 1.0,
+      "radius": 0.9984210921749341
+    },
+    {
+      "local_output_gain": 1.2,
+      "radius": 0.9984457122151816
+    }
+  ],
+  "wide_screen": {
+    "count": 1296,
+    "unstable": 58,
+    "worst_radius": 1.0146595336875426,
+    "worst_case": {
+      "inertia": 0.5,
+      "motor": 1.3,
+      "delay": 3,
+      "rate": 770,
+      "supply": 14.0,
+      "local_gain": 1.2,
+      "encoder_slope": 1.0,
+      "lag_ms": 2.0
+    }
+  },
+  "historical_results_apply_to_release": false,
+  "current_defaults_model_launch_passed": false,
+  "user_reported_measurements": {
+    "measured_after_KP": {
+      "note": "three consecutive 30 s windows in 95 s of uninterrupted balance, essentially identical",
+      "angle_mean_deg": 1.29,
+      "angle_sd_deg": 0.85,
+      "angle_peak_deg": 3.4,
+      "low_band_0p1_5Hz_deg": 0.45,
+      "high_band_5_15Hz_deg": 0.71,
+      "duty_sd_percent": 13.1,
+      "duty_step_rms_percent": 11.25,
+      "saturated_fraction": 0.0
+    },
+    "measured_after_restore": {
+      "note": "fresh DOWN calibration after a power cycle, clean D11 start",
+      "angle_mean_deg": 0.24,
+      "angle_sd_deg": 0.79,
+      "low_band_deg": 0.61,
+      "high_band_deg": 0.49,
+      "duty_sd_percent": 9.2,
+      "saturated_fraction": 0.0
+    },
+    "measured_best_window": {
+      "angle_sd_deg": 0.53,
+      "low_band_deg": 0.14,
+      "high_band_deg": 0.02,
+      "duty_sd_percent": 1.3,
+      "saturated_fraction": 0.0,
+      "note": "60 s window with LKP 4000, UPTRIM -220, KP 46000"
+    }
+  },
+  "user_reported_drift": {
+    "observation": "over about five minutes of continuous running the steady sway grew from SD 0.79 to 2.42 deg, duty SD 9.2 to 16.1 percent, saturation 0 to 1.5 percent",
+    "cause": "V20 has no integral branch and anchors the arm reference only when BALANCE is entered; the arm slowly drifts, LKP keeps pushing it back, and the resulting torque drives a slow limit cycle",
+    "evidence": "a D11 stop/start re-anchored the reference and restored SD 1.02 deg, duty SD 8.9 percent, zero saturation",
+    "consequence": "expect to need a periodic D11 restart; removing this needs firmware (a slow integral, or an absolute-centre reference)"
+  },
+  "user_reported_arm_offset": {
+    "symptom": "arm parks 12-17 deg away from the reference it anchored at, whichever side it drifts to",
+    "mechanism": "arm static friction; the position term gives only LKP*1200/102400 = 4.7 percent at 12 deg with LKP=4000, while the measured breakaway is about 11 percent",
+    "tested": "LKP 2200 -> 3000 -> 4000 -> 5200 shrinks the offset only slowly and it re-grows as the arm drifts; LKP 6000 (the maximum) would still give only 7 percent at 12 deg",
+    "uptrim_experiment": "UPTRIM -110 -> -220 zeroed the rod mean error (+0.05 deg) and the arm offset fell to 0.9-1.5 deg right after the change, then the arm drifted back to about -12 deg",
+    "conclusion": "this offset cannot be tuned away with the V20 parameter set; it needs a firmware integral or reduced mechanical friction"
+  },
+  "integral": {
+    "connected": false,
+    "output_fixed_zero": true
+  },
+  "deadzone": {
+    "soft_output_compensation_percent": 1,
+    "angle_deadband": false
+  },
+  "convergence": {
+    "angle_deg": 0.5,
+    "rod_deg_s": 5.0,
+    "arm_deg_s": 3.0,
+    "position_deg": 2.0,
+    "dwell_ms": 1000,
+    "requires_no_saturation": true,
+    "control_stays_active": true
+  },
+  "automatic_recovery": {
+    "first_start": "D11",
+    "fall_recovery": "immediate without stationary wait",
+    "local_arm_anchor": true,
+    "D11_cancels": true
+  },
+  "parameter_count": 53,
+  "unique_storage_slots": 48,
+  "control_logic_unchanged": true,
+  "changed_storage_slots": [
+    12,
+    26,
+    51,
+    55,
+    59,
+    60
+  ],
+  "limitations": [
+    "User supplied real-machine tuning results; this task has not independently reproduced them on hardware.",
+    "Only six defaults changed; no integral or drift-correction algorithm was added.",
+    "Current defaults fail the inherited plant launch scenario and have unstable extreme linear grid cases; the assumed plant is not identified to this machine.",
+    "Original 512-case performance and original zero-unstable grid results apply only to the original defaults, not this user profile.",
+    "The two plant regressions use explicit original-model reference parameters, not the released user defaults.",
+    "The user-reported long-run drift and arm offset have not been fixed by making parameters persistent."
+  ],
+  "input_sha256": {
+    "src/adc_unsigned_divider.v": "ad91057724e943b8a73ffbce03449d7f6e8c64dad2ccfc294b21f372af41c828",
+    "src/ads1115_a0.v": "0ccf936cc2d853ab45b4ca4edfa19c9109b550442458536e20ad6b5111a36cc5",
+    "src/ads1115_i2c.v": "fd2b48fcb3c37ee50a4915f31daedd9b71c6e024affa8fe8319ab45d67ac5ba4",
+    "src/at8236_bridge.v": "e09caac30702d0d934d82c71c86a718d1bfbef60160750129a387ff4ebdc2a6a",
+    "src/oled_ascii_8x16.v": "2b54c6bb6ef7d445483edfb388bc779dcd1f4dfa1d726384e7beeacb45e3b3e7",
+    "src/oled_bin32_bcd.v": "243d68a407d988b0df249f15101dd847b0e2925a6e8341d16d18f8efd1909f2e",
+    "src/oled_font_8x16.v": "adba819906d589c459d3e8cdf62e21a9c62aa9b64b29f7153090577298408c50",
+    "src/oled_spi_byte.v": "923fe0d2ed7f6b1bedbc2d090c02ff4cef93e07ff66c92e31b1a3f8f3fa939ab",
+    "src/oled_ssd1306_ctrl.v": "e538a90a8d668b040a0256567974070bd41485748c0dd3c283c7d7725c662b5a",
+    "src/ph_alpha_beta.v": "0623b5d68e28d0224e3d9a2daf13a92a8f720f77f63623f11cb2dc345147eda5",
+    "src/ph_button.v": "56508dc54568cd81ca7fee7ccfa74a3043ccd0e19a5c28b2e159e4a57c310f1e",
+    "src/ph_control.v": "ee9375b414093b74a75bbb2e60da5541869833347c945d114f22c6f22a154380",
+    "src/ph_defs.vh": "0207841801be73793f3ee8153afe82fb70a91c5c40572589ad7578ca4b79c152",
+    "src/ph_encoder_velocity.v": "7f656038637d0b0121612f4c6af1b19fc4840ffe6cf9f853548aeb8dda4c2463",
+    "src/ph_link.v": "c9fd81ffaf1e27f9e44dee3fe402cb159e943bab90be0a87951c5dda103d0dc9",
+    "src/ph_live_config.v": "4e60f45c2e3c8859e400e9e5a7b3db49112a88e38879fa87975db2bc3029b239",
+    "src/ph_lqr_balance.v": "0b2262dd8f9f3f1e895e8c6bfb5c97ec5a98d5fca4fb5d2445d2db4ae04ecaaa",
+    "src/ph_lqr_integral.v": "4a18a7745f0a7a355f6fc0b74bf1d3653a8c8de4259f851cebfe1ec6f4863a14",
+    "src/ph_motion_reference.v": "66d17aa62f64aeb92711abec5ba9fc2977898e2a2dc41e0ff88b6a550a37831b",
+    "src/ph_oled.v": "0272771d96fca23ed9d68a2d4172ce45b7b1400dcf87a1ccf587f7dea418dd96",
+    "src/ph_packet_tx.v": "f9faebece025f90e40f9a5f3065327ceebdd7ae164e01945e22abf8a392d0bf2",
+    "src/ph_parser.v": "a452c5c1078235636d51e79fbec5a063c92acf44b84e91b59eb7b60aa5b927e1",
+    "src/ph_sensor.v": "86a468e6983880e4de807907dcb1207a3ead9f7730b0348ebfd6bbf8fee84732",
+    "src/ph_swing.v": "939d68d4135282cb82d79f1607c694248ebf7450f1282a7ce81091d961363db7",
+    "src/ph_swing_mul.v": "753780c478f8149b6b1e783fa8a7c96312980a7ad894f7e8fd20e7a179a7f554",
+    "src/quadrature_encoder.v": "ed142a9db5303553175040d318048d9e72ec3dc107e396b53e8223ec934438d0",
+    "src/rotary_defs.vh": "b0d657c909a0ec119af7cad0253b62af2d2d4604c453bd23990d117ebc663e79",
+    "src/rotary_parameters.vh": "d335900fe3d094c38bfabadf570c3ea84dab69759d6dd0eb38522be8f6d905ca",
+    "src/rotary_reference.v": "4520eb71fa04e9541366ef5c164fdaabd2c7df47ff38227cd42181b733ed0a42",
+    "src/rotary_startup_calibration.v": "91d3386de7a8ff0617d9d487ba9877fb34f48213688d47a20c2c47a5ab58d7ff",
+    "src/swing_cosine.vh": "990c5ce0ffe24abc7b413e200a04b175ba6aa24c4b8f9ce5e6c94d510bbb5a08",
+    "src/swing_target.vh": "1d64f7abdd692adb9704b42e1fa25fe2973facdbaaebf89bfa933249f68665ad",
+    "src/test_lqr_AI_v22.cst": "9131cca599457b508e9bc8c0649f5ec043f1d4aba921620696b956b367aea41b",
+    "src/test_lqr_AI_v22.sdc": "faa2826437bb39df27c004537b0a37df96fad52ba55f4d0cab732f428441ad57",
+    "src/test_lqr_AI_v22.v": "d1413f9708083e2ff788a269ea450d4289e2b402d3e95bd98a24cd19a271289f",
+    "src/uart_rx.v": "04798e6aed9633acc438944b8acaf9bb24602720476f9b3dc0430939f7805d76",
+    "src/uart_tx.v": "a72cd0d94969bbbf024045c90e4bc1624e2d089ebeee1d20debc910c905a5855",
+    "tools/parameters.json": "1ff4de71f0cfded91387619a52ecd508490f489ee76c168aad81b421faa72e7e",
+    "tools/default_tuning.json": "abc1df23efdeccfb441264e40b4b31bd911c0d8601ee72e6409d9da996712cbb",
+    "tools/user_tuned_parameters.json": "5470ea2a47a69eaf7b5d11846654c1b58f9bcffab0d51b578ebb2c6468b58d18",
+    "docs/release_profile.json": "ec0a30fd645e0c727a3127a46b6763ac0b8014b25681ad4eaf3ffc6a58b4d502",
+    "research/user_profile_audit.py": "70967a5666800c551a8603e0909cf6076536f42da2506f3e82db63051fa674f5",
+    "research/control_audit.py": "7171da4e206dd69553cb0679ed8cfe72e6a9d039a5912746b2c80afe765e1c7c",
+    "research/v20_design.py": "8a86efce417b49019ec4da29a8d1f2163d4b128f41b6d0816618aab1e064260d",
+    "research/model_math.py": "0937b9be338ad42ba60bac1965c16f3ef5d09fb4ab4c23ebb55bf09e4bbd1cc4",
+    "docs/launch_comparison.json": "1490a06c0d93c137c6fe9d8f00d401224fae198678417baf701d6a6fb7f95348",
+    "docs/user_defaults_inherited_model_tb_l20_plant.log": "1b72d321997320ef3e79a3475b7654a10fe778da62629d331f96824001c2db32",
+    "docs/user_defaults_inherited_model_tb_l20_sampled.log": "6e66b8baaf9b966e5e086bf96d724bba88cfa187a9f5fdb81fbe3b3dc3a17e97",
+    "sim/tb_l20_user_profile.sv": "22f2c322d78c0581e3bfb216d3019e21fc6caa956ea98f37986e17e95b619f75"
+  }
+}
+

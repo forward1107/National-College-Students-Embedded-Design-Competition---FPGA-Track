@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW2A-18C" pn="GW2A-LV18PG256C8/I7">gw2a18c-011</Device>
+    <FileList>
+        <File path="src/ads1115_i2c.v" type="file.verilog" enable="1" />
+        <File path="src/ads1115_a0.v" type="file.verilog" enable="1" />
+        <File path="src/adc_unsigned_divider.v" type="file.verilog" enable="1" />
+        <File path="src/oled_ascii_8x16.v" type="file.verilog" enable="1" />
+        <File path="src/oled_bin32_bcd.v" type="file.verilog" enable="1" />
+        <File path="src/oled_font_8x16.v" type="file.verilog" enable="1" />
+        <File path="src/oled_spi_byte.v" type="file.verilog" enable="1" />
+        <File path="src/oled_ssd1306_ctrl.v" type="file.verilog" enable="1" />
+        <File path="src/ph_alpha_beta.v" type="file.verilog" enable="1" />
+        <File path="src/ph_button.v" type="file.verilog" enable="1" />
+        <File path="src/ph_link.v" type="file.verilog" enable="1" />
+        <File path="src/ph_motion_reference.v" type="file.verilog" enable="1" />
+        <File path="src/ph_oled.v" type="file.verilog" enable="1" />
+        <File path="src/ph_packet_tx.v" type="file.verilog" enable="1" />
+        <File path="src/ph_parser.v" type="file.verilog" enable="1" />
+        <File path="src/ph_sensor.v" type="file.verilog" enable="1" />
+        <File path="src/quadrature_encoder.v" type="file.verilog" enable="1" />
+        <File path="src/rotary_reference.v" type="file.verilog" enable="1" />
+        <File path="src/rotary_startup_calibration.v" type="file.verilog" enable="1" />
+        <File path="src/at8236_bridge.v" type="file.verilog" enable="1" />
+        <File path="src/uart_rx.v" type="file.verilog" enable="1" />
+        <File path="src/uart_tx.v" type="file.verilog" enable="1" />
+        <File path="src/ph_lqr_balance.v" type="file.verilog" enable="1" />
+        <File path="src/ph_swing.v" type="file.verilog" enable="1" />
+        <File path="src/ph_swing_mul.v" type="file.verilog" enable="1" />
+        <File path="src/ph_control.v" type="file.verilog" enable="1" />
+        <File path="src/ph_live_config.v" type="file.verilog" enable="1" />
+        <File path="src/ph_lqr_integral.v" type="file.verilog" enable="0" />
+        <File path="src/ph_encoder_velocity.v" type="file.verilog" enable="1" />
+        <File path="src/ec11_input.v" type="file.verilog" enable="1" />
+        <File path="src/balance_position_trim.v" type="file.verilog" enable="1" />
+        <File path="src/ph_traj_ref.v" type="file.verilog" enable="1" />
+        <File path="src/ph_key_mode.v" type="file.verilog" enable="1" />
+        <File path="src/test_lqr_AI_v22.v" type="file.verilog" enable="1" />
+        <File path="src/test_lqr_AI_v22.cst" type="file.cst" enable="1" />
+        <File path="src/test_lqr_AI_v22.sdc" type="file.sdc" enable="1" />
+    </FileList>
+</Project>
+

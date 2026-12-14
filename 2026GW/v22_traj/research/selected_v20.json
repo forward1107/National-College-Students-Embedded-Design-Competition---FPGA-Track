@@ -1,0 +1,51 @@
+{
+  "name": "D39_F1_3_3_6_AB256_32",
+  "family": "uncertainty_QR_search",
+  "parameters": {
+    "KP": 32167,
+    "KD": 2441,
+    "KV": 1821,
+    "LKP": 3002,
+    "ABALPHA": 256,
+    "ABBETA": 32,
+    "VSHIFT": 3,
+    "DZPWM": 1,
+    "EFILT": 1,
+    "EASHIFT": 3,
+    "EBSHIFT": 6
+  },
+  "training": {
+    "cases": 96,
+    "failures": 0,
+    "max_angle_deg": 6.600008402616315,
+    "angle_rms_deg": 0.6495014725301436,
+    "pwm_rms_percent": 3.6676058905981175,
+    "pwm_variation_percent_ms": 1.0115260416666656,
+    "encoder_speed_rmse_deg_s": 6.644185627643623,
+    "arm_mean_abs_deg": 0.3976252852094871,
+    "max_arm_excursion_deg": 16.770823403782952
+  },
+  "worst_linear_radius": 0.9975951424246073,
+  "Q": [
+    12.04783326124149,
+    0.03251672140316145,
+    74.47977313994805,
+    0.20576759270481487
+  ],
+  "R": 2.855899730576872,
+  "design_model": [
+    1.0,
+    1.0
+  ],
+  "held_out": {
+    "cases": 192,
+    "failures": 0,
+    "max_angle_deg": 8.072020177432416,
+    "angle_rms_deg": 0.6432264773541276,
+    "pwm_rms_percent": 3.4791765593671746,
+    "pwm_variation_percent_ms": 0.9022148437499992,
+    "encoder_speed_rmse_deg_s": 6.478260507490663,
+    "arm_mean_abs_deg": 0.4363306551922041,
+    "max_arm_excursion_deg": 19.500434364240334
+  }
+}

@@ -1,0 +1,34 @@
+// 由 scripts/generate_cosine.py 生成；目标能量按百分比查表，结果为 Q15 格式。
+function[15:0]target_energy;input[6:0]percent;begin case(percent)
+ 7'd80:target_energy=16'd26214;
+ 7'd81:target_energy=16'd26542;
+ 7'd82:target_energy=16'd26869;
+ 7'd83:target_energy=16'd27197;
+ 7'd84:target_energy=16'd27525;
+ 7'd85:target_energy=16'd27852;
+ 7'd86:target_energy=16'd28180;
+ 7'd87:target_energy=16'd28508;
+ 7'd88:target_energy=16'd28835;
+ 7'd89:target_energy=16'd29163;
+ 7'd90:target_energy=16'd29491;
+ 7'd91:target_energy=16'd29818;
+ 7'd92:target_energy=16'd30146;
+ 7'd93:target_energy=16'd30474;
+ 7'd94:target_energy=16'd30801;
+ 7'd95:target_energy=16'd31129;
+ 7'd96:target_energy=16'd31457;
+ 7'd97:target_energy=16'd31784;
+ 7'd98:target_energy=16'd32112;
+ 7'd99:target_energy=16'd32440;
+ 7'd100:target_energy=16'd32768;
+ 7'd101:target_energy=16'd33095;
+ 7'd102:target_energy=16'd33423;
+ 7'd103:target_energy=16'd33751;
+ 7'd104:target_energy=16'd34078;
+ 7'd105:target_energy=16'd34406;
+ 7'd106:target_energy=16'd34734;
+ 7'd107:target_energy=16'd35061;
+ 7'd108:target_energy=16'd35389;
+ 7'd109:target_energy=16'd35717;
+ 7'd110:target_energy=16'd36044;
+ default:target_energy=16'd32768;endcase end endfunction

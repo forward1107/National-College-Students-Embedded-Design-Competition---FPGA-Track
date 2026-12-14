@@ -1,0 +1,30 @@
+Reading D:/modelsim/tcl/vsim/pref.tcl
+
+# 10.7
+
+# vsim -modelsimini sim/build/modelsim.ini -c -lib work tb_l20_plant -wlf sim/build/tb_l20_plant.wlf -do "do scripts/run_sim.do" 
+# Start time: 20:45:26 on Oct 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 10.7 Dec  7 2017
+# //
+# //  Copyright 1991-2017 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_l20_plant(fast)
+# do scripts/run_sim.do
+# ** Fatal: nonlinear RTL feedback initial=180.000000 capture=         -1 recovery=         -1 stable=          0 phase=0
+#    Time: 120600260 ns  Scope: tb_l20_plant.run_case File: C:/Users/yuanxuejian/Documents/Codex/2026-10-21/new-chat/outputs/test_lqr_AI_v22/sim/tb_l20_plant.sv Line: 64
+# ** Note: $finish    : C:/Users/yuanxuejian/Documents/Codex/2026-10-21/new-chat/outputs/test_lqr_AI_v22/sim/tb_l20_plant.sv(64)
+#    Time: 120600260 ns  Iteration: 1  Instance: /tb_l20_plant
+# End time: 20:45:28 on Oct 23,2026, Elapsed time: 0:00:02
+# Errors: 1, Warnings: 0
+

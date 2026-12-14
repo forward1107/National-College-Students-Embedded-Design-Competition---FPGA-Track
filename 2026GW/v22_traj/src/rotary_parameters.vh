@@ -1,0 +1,69 @@
+// 上电默认参数及单位说明；修改数值须同步核对主机参数表。
+// L20: user-tuned defaults frozen 2026-10-23; four-state LQR unchanged.
+// 1kHz闭环参数；MDIR/EDIR只能停机写，当前实际符号在OLED及READ中可见。
+function signed [31:0] cfg_default;input[5:0] id;begin case(id)
+ 0:cfg_default=0; // CAL
+ 1:cfg_default=13200; // ZERO
+ 2:cfg_default=0; // AMIN
+ 3:cfg_default=26400; // AMAX
+ 4:cfg_default=34500; // SPAN
+ 5:cfg_default=1; // ADIR
+ 6:cfg_default=1040; // CPR
+ 7:cfg_default=1; // EDIR: physically verified V14 RAM setting, now persistent default
+ 8:cfg_default=-1; // MDIR: physically verified motor direction; unchanged
+ 9:cfg_default=1; // V20 selected EFILT
+ 10:cfg_default=600; // PWM user-tuned persistent default (2026-10-25)
+ 11:cfg_default=100; // V20 starting value; see parameter registry
+ 12:cfg_default=46000; // KP user-tuned persistent default (2026-10-23)
+ 13:cfg_default=2441; // V20 selected KD
+ 14:cfg_default=30; // DZPWM: 用户指定 3.0%（原始值 = 3% x scale10）
+ 15:cfg_default=2400; // KV: 实机调参 2026-10-31 (2700->2400)
+ 16:cfg_default=1; // AUTO: D11 arms session; recover falls immediately
+ 17:cfg_default=50; // GATE cdeg, 0.5deg innovation influence bound
+ 18:cfg_default=2048; // SWPOS: Q10 local arm restoring gain during swing
+ 19:cfg_default=2; // POSR: permille/ms position authority ramp after catch
+ 20:cfg_default=600; // V20 starting value; see parameter registry
+ 21:cfg_default=8000; // V20 starting value; see parameter registry
+ 22:cfg_default=2500; // EXIT: deg; live in V20
+ 23:cfg_default=600; // SWGAIN: 实机起摆实测 50->60，起摆 2.5s->1.24s
+ 24:cfg_default=24; // SWDAMP: 实机 32->24，起摆 1.65s->1.24s，臂行程 53deg
+ 25:cfg_default=200000; // ARV
+ 26:cfg_default=50000; // ECOEF user-tuned persistent default (2026-10-23)
+ 27:cfg_default=500; // V20 starting value; see parameter registry
+ 28:cfg_default=150; // V20 launch/catch candidate KICKMS
+ 29:cfg_default=3000; // V20 starting value; see parameter registry
+ 30:cfg_default=600; // RETRYMS: ms; live in V20
+ 31:cfg_default=10; // EXITMS: ms; live in V20
+ 32:cfg_default=600; // SWPWM: 抬到与 PWM 同权限，起摆输出不再被 50% 卡住
+ 33:cfg_default=3; // V20 starting value; see parameter registry
+ 34:cfg_default=50; // SETA cdeg convergence angle
+ 35:cfg_default=40; // BLINDMS bounded predicted rail traversal (swing only)
+ 36:cfg_default=500; // SETV cdeg/s convergence rod speed
+ 37:cfg_default=300; // SETW cdeg/s convergence arm speed
+ 38:cfg_default=200; // SETP cdeg convergence position
+ 39:cfg_default=4; // ENCERR
+ 40:cfg_default=-8850; // DOWN
+ 41:cfg_default=40000; // V20 launch/catch candidate CKP
+ 42:cfg_default=2200; // V20 launch/catch candidate CKD
+ 43:cfg_default=3; // V20 selected EASHIFT
+ 44:cfg_default=100; // V20 starting value; see parameter registry
+ 45:cfg_default=10; // V20 starting value; see parameter registry
+ 46:cfg_default=3000; // BRAKEA cdeg catch entry
+ 47:cfg_default=80000; // BRAKEV cdeg/s catch entry
+ 48:cfg_default=2000; // CATCHMS ms catch timeout
+ 49:cfg_default=100; // SWLIM: permille swing position correction cap
+ 50:cfg_default=0; // KICKDIR signed first launch direction
+ 51:cfg_default=-3; // UPTRIM user-tuned persistent default (2026-10-25)
+ 52:cfg_default=1000; // SETMS ms convergence dwell
+ 53:cfg_default=3; // fixed rod predictor/corrector (encoder filter selected by EFILT)
+ 54:cfg_default=256; // V20 selected ABALPHA
+ 55:cfg_default=24; // ABBETA user-tuned persistent default (2026-10-23)
+ 56:cfg_default=12000; // CAPW cdeg/s capture arm-speed gate
+ 57:cfg_default=0; // RETRIES: 0 = one attempt, stop after failed capture
+ 58:cfg_default=1; // fixed LQR only
+ 59:cfg_default=4000; // LKP user-tuned persistent default (2026-10-23)
+ 60:cfg_default=8; // EBSHIFT user-tuned persistent default (2026-10-23)
+ 61:cfg_default=1; // read-only legacy slot; ADS1115 publishes one conversion per RDY
+ 62:cfg_default=200; // CALSPAN, cdeg peak-to-peak
+ 63:cfg_default=350; // LPWM permille, matched to full output headroom
+ default:cfg_default=0;endcase end endfunction

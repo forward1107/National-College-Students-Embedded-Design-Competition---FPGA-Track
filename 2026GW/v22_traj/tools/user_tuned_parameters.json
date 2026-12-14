@@ -1,0 +1,127 @@
+{
+  "label": "L20 最终参数（2026-10-25 实机验收通过）",
+  "saved_at": "2026-10-25 14:12:00",
+  "firmware": "0x4C513230 (LQ20)",
+  "changed_from_source_default": {
+    "KV": [1821, 2700],
+    "UPTRIM": [-220, -3],
+    "DZPWM": [1, 0],
+    "PWM": [50, 60]
+  },
+  "full_parameter_set": {
+    "KP": 46000,
+    "KD": 2441,
+    "KV": 2700,
+    "LKP": 4000,
+    "DZPWM": 0,
+    "LPWM": 35,
+    "PWM": 60,
+    "SLEW": 10,
+    "UPTRIM": -3,
+    "ABALPHA": 256,
+    "ABBETA": 24,
+    "VSHIFT": 3,
+    "GATE": 50,
+    "CAPA": 6,
+    "CAPV": 80,
+    "EXIT": 25,
+    "SWGAIN": 50,
+    "SWDAMP": 32,
+    "ECOEF": 50000,
+    "KICK": 50,
+    "KICKMS": 150,
+    "SWMS": 3000,
+    "RETRYMS": 600,
+    "EXITMS": 10,
+    "SWPWM": 50,
+    "TARGET": 100,
+    "CAPMS": 10,
+    "BRAKEA": 30,
+    "BRAKEV": 800,
+    "CATCHMS": 2000,
+    "KICKDIR": 0,
+    "BLINDMS": 40,
+    "SETA": 50,
+    "SETV": 5,
+    "SETW": 3,
+    "SETP": 2,
+    "SETMS": 1000,
+    "CAPW": 120,
+    "RETRIES": 0,
+    "AUTO": 1,
+    "SWPOS": 2048,
+    "SWLIM": 10,
+    "POSR": 2,
+    "CAPVC": 8000,
+    "CAPWC": 12000,
+    "BRAKEVC": 80000,
+    "SETVC": 500,
+    "SETWC": 300,
+    "CKP": 40000,
+    "CKD": 2200,
+    "EFILT": 1,
+    "EASHIFT": 3,
+    "EBSHIFT": 8
+  },
+  "restore_command": "python tools/tune.py --port COM4 --set KV 2700 --set UPTRIM -3 --set DZPWM 0 --set PWM 60",
+  "acceptance_2026_10_25": {
+    "conditions": "operator kept hands off for the whole 250 s window",
+    "falls": 1,
+    "longest_continuous_balance_s": 237.9,
+    "arm_mean_deg": -12.44,
+    "arm_sd_deg": 4.03,
+    "arm_span_deg": 78.6,
+    "distinct_arm_readings": 120,
+    "rod_sd_deg": 0.62,
+    "duty_sd_percent": 4.1,
+    "note": "120 distinct arm readings proves the arm was genuinely moving, i.e. this is not a hand-held or jammed artefact. best clean numbers of the whole day."
+  },
+  "ab_uptrim_hands_off": {
+    "method": "240 s per setting, no operator contact, identical everything else",
+    "UPTRIM_minus220": {"rod_sd_deg": 1.82, "duty_sd_percent": 13.0, "arm_sd_deg": 9.82, "arm_mean_deg": -25.3},
+    "UPTRIM_minus3": {"rod_sd_deg": 0.98, "duty_sd_percent": 5.22, "arm_sd_deg": 6.55, "arm_mean_deg": -8.8},
+    "conclusion": "zeroing the rod bias is better on every sway metric. the reason: a steady rod error of 2.2 deg produces 46000*2.2/102400 = 0.99 percent of sustained duty, and that constant torque walks the arm away from its anchor.",
+    "careful": "the FALL counts collected during this A/B must not be used: the operator was touching the machine, so almost every fall was induced by hand."
+  },
+  "kv_comparison": {
+    "note": "compared by longest continuous balance and sway, NOT by fall count",
+    "KV_1821_with_UPTRIM_minus3": {"longest_run_s": 151.5, "rod_sd_deg": 1.64, "duty_sd_percent": 10.4, "arm_sd_deg": 11.32},
+    "KV_2700_with_UPTRIM_minus3": {"longest_run_s": 425, "rod_sd_deg": 1.40, "duty_sd_percent": 9.5, "arm_sd_deg": 5.61},
+    "KV_2700_best_window": {"longest_run_s": 229, "rod_sd_deg": 0.75, "duty_sd_percent": 4.6, "arm_sd_deg": 4.92},
+    "conclusion": "KV 2700 is better than 1821 on every sway column. it does not damage self-recovery: the operator knocked the machine over repeatedly at KV 2400 and 2700 and it came back within one revolution each time."
+  },
+  "dzpwm_and_pwm_findings": {
+    "DZPWM_0": "ph_lqr_balance.v lines 14-21 add candidate = base + clamp(base,+-50)*DZPWM/50, i.e. DZPWM=1 gives small signals an extra 20 percent of loop gain. turning it off cut the 5-15 Hz duty component from 11.2 to 6.5 percent and rod 5-15 Hz from 0.65 to 0.44 deg, inside the same sliding regime.",
+    "PWM_60": "test_lqr_AI_v20.v lines 137-138 only clamp (limited_abs is clamped to MAXPWM then scaled by a fixed 2.5 out of 2500 counts), it does not rescale. so it cannot change small-signal balance, but it adds 20 percent of recovery headroom: the same -113 deg/s impulse cost 27.89 deg and a fall at 50 percent versus 8.07 deg at 60 percent."
+  },
+  "disturbance_rejection": {
+    "survived": ["+94 deg/s -> rod peak 5.68 deg at PWM 50", "+119 deg/s -> rod peak 8.70 deg at PWM 50", "-113 deg/s -> rod peak 8.07 deg at PWM 60"],
+    "fell": ["+144 deg/s -> rod peak 24.74 deg", "+103 deg/s -> rod peak 24.89 deg with duty saturated at 60 percent"],
+    "limit": "EXIT=25 deg with EXITMS=10 is what declares a fall; hard pushes cross it in about 0.33 s",
+    "recovery_after_fall": "AUTO swings up and reclaims BALANCE quickly; after the recovery the arm sways for 1-2 minutes before the amplitude decays (arm SD 20.2 -> 7.36 -> 3.66 -> ~0 in 30 s windows)"
+  },
+  "retractions": {
+    "jam_claim": "RETRACTED. I claimed the arm physically jams on stiction, based on a 60 s window with a single encoder value and arm_velocity identically 0. the operator then confirmed the arm had been restrained BY HAND. a hand-held arm produces exactly that signature, so those samples cannot distinguish a jam from an operator hold. no long continuous balance run in this capture shows a jam (all had many distinct arm readings).",
+    "spontaneous_falls": "RETRACTED. I reported 22 falls in 900 s as spontaneous machine behaviour; those happened while the operator was holding the arm. holding the arm turns the rod into a pendulum on a fixed base, which must fall.",
+    "model_synthesis": "research/v20_design.py synthesised gains with 48/48 uncertainty cases stable (worst spectral radius 0.998) but they measured WORSE on hardware (arm span 33.6 deg vs 19.0 deg, plus 141-170 deg excursions). its plant constants are assumptions, not identification data, so the spectral-radius ranking does not transfer. do not use it to pick hardware gains without identifying the real plant.",
+    "LKP_sweeps": "the LKP 2200/3000/4000/5000 sweeps from 2026-10-23 were largely invalid: the position term is clipped at LPWM=35 permille, so whenever |p| > 35*102400/LKP cdeg (about 9 deg at LKP=4000) every LKP value produced the same effective command. that is why those results looked bimodal and contradictory."
+  },
+  "method_notes": {
+    "never_judge_by_fall_count": "when the operator is touching the machine, fall count measures the operator, not the controller. use longest continuous BALANCE time plus rod/duty/arm SD over that run, and check the number of distinct arm readings to prove the arm was really moving.",
+    "longest_balance_achieved": "717 s (12 min) earlier today, and 237.9 s clean in the final acceptance window"
+  },
+  "limits_that_remain": {
+    "arm_sway": "a 0.5 Hz arm sway of roughly 10-20 deg span remains while sliding. the arm's damping torque is KV*omega/102400, about 14 percent at 54 deg/s with KV=2700, and the measured breakaway is about 11 percent, so the arm sits right at the stick-slip boundary.",
+    "position_term_is_clipped": "LPWM=35 permille caps the arm position correction at 3.5 percent duty, below the 11 percent breakaway, so the position loop alone can never move the arm. LPWM is validated to 10-60; 60 measured worse (arm span 50-68 deg) and 10 unchanged, so the 3.5 percent clip is protective.",
+    "kv_is_shared_with_catch": "ph_lqr_balance.v:84 uses the same gv for CATCH and BALANCE, so KV cannot be raised further to damp the arm without breaking the catch (measured: 29 of 49 catch attempts failed at KV 3000). fixing this needs a separate catch gain KVC on the free cfg address 53; see docs/V20_接摆与平衡共用臂速增益的分析与解耦思路.md"
+  },
+  "unit_scaling": {
+    "note": "recorded values are always the typed (user-facing) value; tools/parameters.json carries a scale factor, mostly 10",
+    "examples": "SLEW typed 10 stores 100; PWM typed 50 stores 500 (= 50 percent); LPWM typed 35 stores 350 permille",
+    "verified": "bridge log: applied {'SLEW': 4} -> confirmed 40, applied {'SLEW': 10} -> confirmed 100"
+  },
+  "restore_history": {
+    "2026-10-25 12:40": "board had been power-cycled (uptime 36.6 s when the link came back), so the RAM set was gone and V20 was on its compiled defaults; the parameters were re-sent and the 53-parameter read-back matched."
+  },
+  "note": "RAM only; F10 or a power cycle restores the compiled defaults in rotary_parameters.vh, which already include KP 46000, ECOEF 50000, ABBETA 24, LKP 4000, EBSHIFT 8 and UPTRIM -220"
+}

@@ -1,0 +1,53 @@
+// V16 ADC pins copied from D:/OLED/OLED/src/OLED.cst.
+IO_LOC "sys_clk" T7;
+IO_PORT "sys_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "sys_rst_n" F10;
+IO_PORT "sys_rst_n" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "adc_scl" F16;
+IO_PORT "adc_scl" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "adc_sda" H11;
+IO_PORT "adc_sda" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "adc_addr" F15;
+IO_PORT "adc_addr" IO_TYPE=LVCMOS33 DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "adc_alrt" D15;
+IO_PORT "adc_alrt" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "oled_sclk" P15;
+IO_PORT "oled_sclk" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "oled_sdin" R16;
+IO_PORT "oled_sdin" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "oled_res" N16;
+IO_PORT "oled_res" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "oled_dc" N14;
+IO_PORT "oled_dc" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+
+// External 3.3V USB-TTL: adapter TX -> A11, adapter RX <- C9.
+IO_LOC "uart_rx" A11;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "uart_tx" C9;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=4 BANK_VCCIO=3.3;
+// Encoder pads follow U12. A/B phase is provisional pending powered verification.
+// D11 stop/start and status LED pins remain unchanged.
+IO_LOC "enc_a" G14;
+IO_PORT "enc_a" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "enc_b" G15;
+IO_PORT "enc_b" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+// EC11 user set-point encoder from D:/OLED (1)/OLED/src/OLED.cst.
+// Rotation changes the arm position reference; press returns to zero trim.
+IO_LOC "ui_enc_a" J13;
+IO_PORT "ui_enc_a" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "ui_enc_b" F14;
+IO_PORT "ui_enc_b" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "ui_enc_d" E16;
+IO_PORT "ui_enc_d" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "key_toggle_n" D11;
+IO_PORT "key_toggle_n" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "led_fault_n" R9;
+IO_PORT "led_fault_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4 BANK_VCCIO=3.3;
+IO_LOC "led_run_n" R7;
+IO_PORT "led_run_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4 BANK_VCCIO=3.3;
+
+// AT8236: disabled=00; enabled zero/slow-decay off-time=11.
+IO_LOC "motor_in1" G16;
+IO_PORT "motor_in1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=4 BANK_VCCIO=3.3;
+IO_LOC "motor_in2" H15;
+IO_PORT "motor_in2" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=4 BANK_VCCIO=3.3;

@@ -1,0 +1,34 @@
+{
+  "plant": {
+    "mass": 0.14,
+    "length_com": 0.0675,
+    "arm_radius": 0.156,
+    "pendulum_inertia_com": 0.000227745,
+    "arm_inertia": 0.0008656200000000001,
+    "gravity": 9.8,
+    "resistance": 4.286,
+    "torque_constant": 0.1797,
+    "back_emf": 0.2087
+  },
+  "random_states": 2000,
+  "inertia_min_eigenvalue": 0.0003163094511619142,
+  "max_energy_work_residual_w": 5.773159728050814e-15,
+  "linearization_A_error": 1.1368683772161603e-13,
+  "linearization_B_error": 7.105427357601002e-15,
+  "equations": {
+    "M11": "J_arm + m*r^2 + (J_com + m*l^2)*sin(alpha)^2",
+    "M12": "-m*r*l*cos(alpha)",
+    "M22": "J_com + m*l^2",
+    "kinetic_energy": "0.5*M11*omega^2 + M12*omega*alpha_dot + 0.5*M22*alpha_dot^2",
+    "potential_energy": "m*g*l*cos(alpha)",
+    "work": "d(T+V)/dt = motor_torque*omega"
+  },
+  "physical_identification": false,
+  "limitations": [
+    "Consistency checks cannot identify actual inertia, friction, backlash or electrical constants."
+  ],
+  "input_sha256": {
+    "research/v20_model_check.py": "a24215a2bae89cc67286b7ebd1890bea0b098faf0c4e0e8d9b7edb4782c4f70e",
+    "research/model_math.py": "0937b9be338ad42ba60bac1965c16f3ef5d09fb4ab4c23ebb55bf09e4bbd1cc4"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "frozen_name": "D39_F1_3_3_6_AB256_32",
+  "seed": 202022,
+  "cases": 512,
+  "metrics": {
+    "V19_baseline": {
+      "cases": 512,
+      "failures": 0,
+      "max_angle_deg": 10.369096778167322,
+      "angle_rms_deg": 0.7027086215317354,
+      "pwm_rms_percent": 7.151321377981266,
+      "pwm_variation_percent_ms": 0.8884414062499999,
+      "encoder_speed_rmse_deg_s": 14.858055365048642,
+      "arm_mean_abs_deg": 1.1544449702552264,
+      "max_arm_excursion_deg": 22.406899778561037
+    },
+    "V20_selected": {
+      "cases": 512,
+      "failures": 0,
+      "max_angle_deg": 10.462105246502317,
+      "angle_rms_deg": 0.6501215429258144,
+      "pwm_rms_percent": 3.512554639810783,
+      "pwm_variation_percent_ms": 0.9462251953124993,
+      "encoder_speed_rmse_deg_s": 6.460986223384727,
+      "arm_mean_abs_deg": 0.39143522735922776,
+      "max_arm_excursion_deg": 21.92365431729792
+    },
+    "V19_with_V20_encoder": {
+      "cases": 512,
+      "failures": 0,
+      "max_angle_deg": 6.127150632599883,
+      "angle_rms_deg": 0.5267941684151072,
+      "pwm_rms_percent": 3.188383575453047,
+      "pwm_variation_percent_ms": 0.7061099609375001,
+      "encoder_speed_rmse_deg_s": 7.030424243422637,
+      "arm_mean_abs_deg": 0.8615299003547676,
+      "max_arm_excursion_deg": 22.593275817330923
+    },
+    "V20_with_V19_encoder": {
+      "cases": 512,
+      "failures": 0,
+      "max_angle_deg": 10.5446477742335,
+      "angle_rms_deg": 0.6360758514146985,
+      "pwm_rms_percent": 3.71848980838702,
+      "pwm_variation_percent_ms": 1.1014613281249983,
+      "encoder_speed_rmse_deg_s": 9.06542677911001,
+      "arm_mean_abs_deg": 0.47402327011737033,
+      "max_arm_excursion_deg": 21.71009772113481
+    },
+    "V20_quantization_cell_alternative": {
+      "cases": 512,
+      "failures": 0,
+      "max_angle_deg": 11.055326345374226,
+      "angle_rms_deg": 0.679483677264023,
+      "pwm_rms_percent": 3.401598951917687,
+      "pwm_variation_percent_ms": 0.903067675781249,
+      "encoder_speed_rmse_deg_s": 4.388006842213837,
+      "arm_mean_abs_deg": 0.3944537548114398,
+      "max_arm_excursion_deg": 22.657146582464392
+    }
+  },
+  "filter_precision": {
+    "difference_IIR": {
+      "rmse_deg_s": 11.141703582527322,
+      "low_speed_rmse_deg_s": 5.196249012883084,
+      "step_90deg_s_settling_ms": null,
+      "rest_tail_peak_deg_s": 1.9259036404582264e-86
+    },
+    "joint_predictor": {
+      "rmse_deg_s": 3.537041989500388,
+      "low_speed_rmse_deg_s": 5.058408311203944,
+      "step_90deg_s_settling_ms": 35,
+      "rest_tail_peak_deg_s": 0.0
+    },
+    "quantization_cell": {
+      "rmse_deg_s": 3.207056162508964,
+      "low_speed_rmse_deg_s": 5.433268162770123,
+      "step_90deg_s_settling_ms": 47,
+      "rest_tail_peak_deg_s": 0.0
+    }
+  },
+  "hardware_tested": false,
+  "selection_uses_these_results": false,
+  "input_sha256": {
+    "research/selected_v20.json": "1d1d5f76e22871d9ec4769d1a168b1639e0039a251696b8ee972736c2fc162e3",
+    "research/v20_design.py": "8a86efce417b49019ec4da29a8d1f2163d4b128f41b6d0816618aab1e064260d",
+    "research/v20_nonlinear.py": "5f835c425974fc87b910437ec3f24fa4f08fd73651a1cbecd05a9f21f0b53a3f",
+    "research/v20_validation.py": "e91f40ce50bb0b3db79011ab5db841f73ba92c4344fb60df70339856e393f796"
+  },
+  "limitations": [
+    "Synthetic profile accuracy is not physical encoder accuracy.",
+    "Ablations are evaluated after freezing; they do not change the selected design.",
+    "The entire finite corpus does not guarantee unbounded physical disturbance rejection."
+  ]
+}

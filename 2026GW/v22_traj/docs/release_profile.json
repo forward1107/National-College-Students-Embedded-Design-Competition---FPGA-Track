@@ -1,0 +1,28 @@
+{
+  "kind": "v22_user_tuned_defaults",
+  "source": "tools/user_tuned_parameters.json",
+  "saved_at_user_local": "2026-10-25 14:12:00",
+  "changed_parameters": [
+    "KV",
+    "UPTRIM",
+    "DZPWM",
+    "PWM"
+  ],
+  "historical_model_reference_tests": [
+    "tb_l20_plant",
+    "tb_l20_sampled"
+  ],
+  "hardware_downloaded_by_this_task": false,
+  "current_profile_inherited_model_launch_passed": false,
+  "original_model_performance_applies_to_current_defaults": false,
+  "encoder_position_control": {
+    "input_pins": {"ui_enc_a": "J13", "ui_enc_b": "F14", "ui_enc_d": "E16"},
+    "step_cdeg": 500,
+    "limit_cdeg": 0,
+    "limit_behavior": "no artificial travel limit; signed 32-bit endpoint guard only",
+    "reverse": 1,
+    "press_action": "clear volatile arm-position trim",
+    "reference_units": "centi-degrees relative to the arm origin captured at D11 start"
+  }
+}
+

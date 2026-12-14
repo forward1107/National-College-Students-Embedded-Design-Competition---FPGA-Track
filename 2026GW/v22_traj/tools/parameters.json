@@ -1,0 +1,514 @@
+{
+  "KP": {
+    "index": 12,
+    "minimum": 10000,
+    "maximum": 60000,
+    "scale": 1,
+    "live": true,
+    "default": 46000
+  },
+  "KD": {
+    "index": 13,
+    "minimum": 512,
+    "maximum": 6000,
+    "scale": 1,
+    "live": true,
+    "default": 2441
+  },
+  "KV": {
+    "index": 15,
+    "minimum": 512,
+    "maximum": 6000,
+    "scale": 1,
+    "live": true,
+    "default": 2400
+  },
+  "LKP": {
+    "index": 59,
+    "minimum": 256,
+    "maximum": 6000,
+    "scale": 1,
+    "live": true,
+    "default": 4000
+  },
+  "DZPWM": {
+    "index": 14,
+    "minimum": 0,
+    "maximum": 10,
+    "scale": 10,
+    "live": true,
+    "default": 3
+  },
+  "LPWM": {
+    "index": 63,
+    "minimum": 10,
+    "maximum": 60,
+    "scale": 10,
+    "live": true,
+    "default": 35
+  },
+  "PWM": {
+    "index": 10,
+    "minimum": 1,
+    "maximum": 60,
+    "scale": 10,
+    "live": true,
+    "default": 60
+  },
+  "SLEW": {
+    "index": 11,
+    "minimum": 1,
+    "maximum": 40,
+    "scale": 10,
+    "live": true,
+    "default": 10
+  },
+  "UPTRIM": {
+    "index": 51,
+    "minimum": -1500,
+    "maximum": 1500,
+    "scale": 1,
+    "live": true,
+    "default": -3
+  },
+  "ABALPHA": {
+    "index": 54,
+    "minimum": 64,
+    "maximum": 512,
+    "scale": 1,
+    "live": true,
+    "default": 256
+  },
+  "ABBETA": {
+    "index": 55,
+    "minimum": 1,
+    "maximum": 64,
+    "scale": 1,
+    "live": true,
+    "default": 24
+  },
+  "VSHIFT": {
+    "index": 33,
+    "minimum": 1,
+    "maximum": 5,
+    "scale": 1,
+    "live": true,
+    "default": 3
+  },
+  "GATE": {
+    "index": 17,
+    "minimum": 50,
+    "maximum": 500,
+    "scale": 1,
+    "live": true,
+    "default": 50
+  },
+  "CAPA": {
+    "index": 20,
+    "minimum": 2,
+    "maximum": 20,
+    "scale": 100,
+    "live": true,
+    "unit": "deg",
+    "group": "swing",
+    "default": 6
+  },
+  "CAPV": {
+    "index": 21,
+    "minimum": 10,
+    "maximum": 400,
+    "scale": 100,
+    "live": true,
+    "unit": "deg/s",
+    "group": "swing",
+    "default": 80
+  },
+  "EXIT": {
+    "index": 22,
+    "minimum": 12,
+    "maximum": 60,
+    "scale": 100,
+    "live": true,
+    "unit": "deg",
+    "group": "swing",
+    "default": 25
+  },
+  "SWGAIN": {
+    "index": 23,
+    "minimum": 1,
+    "maximum": 60,
+    "scale": 10,
+    "live": true,
+    "unit": "% PWM at full energy deficit",
+    "group": "swing",
+    "default": 60
+  },
+  "SWDAMP": {
+    "index": 24,
+    "minimum": 0,
+    "maximum": 4096,
+    "scale": 1,
+    "live": true,
+    "unit": "Q10 permille per deg/s",
+    "group": "swing",
+    "default": 24
+  },
+  "ECOEF": {
+    "index": 26,
+    "minimum": 1000,
+    "maximum": 200000,
+    "scale": 1,
+    "live": true,
+    "unit": "(cdeg/s /4)^2 per Q14 energy",
+    "group": "swing",
+    "default": 50000
+  },
+  "KICK": {
+    "index": 27,
+    "minimum": 0,
+    "maximum": 60,
+    "scale": 10,
+    "live": true,
+    "unit": "% PWM",
+    "group": "swing",
+    "default": 50
+  },
+  "KICKMS": {
+    "index": 28,
+    "minimum": 10,
+    "maximum": 1000,
+    "scale": 1,
+    "live": true,
+    "unit": "ms",
+    "group": "swing",
+    "default": 150
+  },
+  "SWMS": {
+    "index": 29,
+    "minimum": 1000,
+    "maximum": 60000,
+    "scale": 1,
+    "live": true,
+    "unit": "ms per attempt",
+    "group": "swing",
+    "default": 3000
+  },
+  "RETRYMS": {
+    "index": 30,
+    "minimum": 100,
+    "maximum": 5000,
+    "scale": 1,
+    "live": true,
+    "unit": "ms",
+    "group": "swing",
+    "default": 600
+  },
+  "EXITMS": {
+    "index": 31,
+    "minimum": 1,
+    "maximum": 100,
+    "scale": 1,
+    "live": true,
+    "unit": "ms",
+    "group": "swing",
+    "default": 10
+  },
+  "SWPWM": {
+    "index": 32,
+    "minimum": 1,
+    "maximum": 60,
+    "scale": 10,
+    "live": true,
+    "unit": "% PWM cap, also limited by PWM",
+    "group": "swing",
+    "default": 60
+  },
+  "TARGET": {
+    "index": 44,
+    "minimum": 80,
+    "maximum": 110,
+    "scale": 1,
+    "live": true,
+    "unit": "% upright energy above hanging",
+    "group": "swing",
+    "default": 100
+  },
+  "CAPMS": {
+    "index": 45,
+    "minimum": 1,
+    "maximum": 50,
+    "scale": 1,
+    "live": true,
+    "unit": "ms",
+    "group": "swing",
+    "default": 10
+  },
+  "BRAKEA": {
+    "index": 46,
+    "minimum": 15,
+    "maximum": 45,
+    "scale": 100,
+    "unit": "deg",
+    "group": "swing",
+    "default": 30,
+    "live": true
+  },
+  "BRAKEV": {
+    "index": 47,
+    "minimum": 100,
+    "maximum": 1000,
+    "scale": 100,
+    "unit": "deg/s",
+    "group": "swing",
+    "default": 800,
+    "live": true
+  },
+  "CATCHMS": {
+    "index": 48,
+    "minimum": 100,
+    "maximum": 5000,
+    "scale": 1,
+    "unit": "ms",
+    "group": "swing",
+    "default": 2000,
+    "live": true
+  },
+  "KICKDIR": {
+    "index": 50,
+    "minimum": -1,
+    "maximum": 1,
+    "scale": 1,
+    "unit": "0 auto select backswing from hanging error; -1/+1 force direction",
+    "group": "swing",
+    "default": 0,
+    "live": true
+  },
+  "BLINDMS": {
+    "index": 35,
+    "minimum": 0,
+    "maximum": 60,
+    "scale": 1,
+    "unit": "ms, 0 disables prediction over expected rail",
+    "group": "swing",
+    "default": 40,
+    "live": true
+  },
+  "SETA": {
+    "index": 34,
+    "minimum": 10,
+    "maximum": 200,
+    "scale": 1,
+    "unit": "cdeg",
+    "group": "convergence",
+    "default": 50,
+    "live": true
+  },
+  "SETV": {
+    "index": 36,
+    "minimum": 1,
+    "maximum": 30,
+    "scale": 100,
+    "unit": "deg/s",
+    "group": "convergence",
+    "default": 5,
+    "live": true
+  },
+  "SETW": {
+    "index": 37,
+    "minimum": 1,
+    "maximum": 30,
+    "scale": 100,
+    "unit": "deg/s",
+    "group": "convergence",
+    "default": 3,
+    "live": true
+  },
+  "SETP": {
+    "index": 38,
+    "minimum": 1,
+    "maximum": 10,
+    "scale": 100,
+    "unit": "deg",
+    "group": "convergence",
+    "default": 2,
+    "live": true
+  },
+  "SETMS": {
+    "index": 52,
+    "minimum": 100,
+    "maximum": 5000,
+    "scale": 1,
+    "unit": "ms",
+    "group": "convergence",
+    "default": 1000,
+    "live": true
+  },
+  "CAPW": {
+    "index": 56,
+    "minimum": 10,
+    "maximum": 720,
+    "scale": 100,
+    "unit": "deg/s arm speed at confirmed capture",
+    "group": "swing",
+    "default": 120,
+    "live": true
+  },
+  "RETRIES": {
+    "index": 57,
+    "minimum": 0,
+    "maximum": 5,
+    "scale": 1,
+    "unit": "additional attempts; default 0 = single attempt",
+    "group": "swing",
+    "default": 0,
+    "live": true
+  },
+  "AUTO": {
+    "index": 16,
+    "minimum": 0,
+    "maximum": 1,
+    "scale": 1,
+    "live": true,
+    "default": 1,
+    "unit": "0 disables automatic fall/catch recovery; first RUN still requires D11",
+    "group": "swing"
+  },
+  "SWPOS": {
+    "index": 18,
+    "minimum": 0,
+    "maximum": 4096,
+    "scale": 1,
+    "live": true,
+    "default": 2048,
+    "unit": "Q10 swing restoring gain at local arm anchor",
+    "group": "swing"
+  },
+  "SWLIM": {
+    "index": 49,
+    "minimum": 0,
+    "maximum": 20,
+    "scale": 10,
+    "live": true,
+    "default": 10,
+    "unit": "% maximum swing position correction",
+    "group": "swing"
+  },
+  "POSR": {
+    "index": 19,
+    "minimum": 1,
+    "maximum": 20,
+    "scale": 1,
+    "live": true,
+    "default": 2,
+    "unit": "permille/ms position authority ramp after catch",
+    "group": "balance"
+  },
+  "CAPVC": {
+    "index": 21,
+    "minimum": 1000,
+    "maximum": 40000,
+    "scale": 1,
+    "live": true,
+    "unit": "0.01 deg/s",
+    "group": "swing",
+    "default": 8000,
+    "alias_of": "CAPV"
+  },
+  "CAPWC": {
+    "index": 56,
+    "minimum": 1000,
+    "maximum": 72000,
+    "scale": 1,
+    "unit": "0.01 deg/s",
+    "group": "swing",
+    "default": 12000,
+    "live": true,
+    "alias_of": "CAPW"
+  },
+  "BRAKEVC": {
+    "index": 47,
+    "minimum": 10000,
+    "maximum": 100000,
+    "scale": 1,
+    "unit": "0.01 deg/s",
+    "group": "swing",
+    "default": 80000,
+    "live": true,
+    "alias_of": "BRAKEV"
+  },
+  "SETVC": {
+    "index": 36,
+    "minimum": 100,
+    "maximum": 3000,
+    "scale": 1,
+    "unit": "0.01 deg/s",
+    "group": "convergence",
+    "default": 500,
+    "live": true,
+    "alias_of": "SETV"
+  },
+  "SETWC": {
+    "index": 37,
+    "minimum": 100,
+    "maximum": 3000,
+    "scale": 1,
+    "unit": "0.01 deg/s",
+    "group": "convergence",
+    "default": 300,
+    "live": true,
+    "alias_of": "SETW"
+  },
+  "CKP": {
+    "index": 41,
+    "minimum": 8000,
+    "maximum": 60000,
+    "scale": 1,
+    "live": true,
+    "default": 40000,
+    "unit": "Q10 catch gain; BALANCE still uses KP/KD",
+    "group": "capture"
+  },
+  "CKD": {
+    "index": 42,
+    "minimum": 512,
+    "maximum": 6000,
+    "scale": 1,
+    "live": true,
+    "default": 2200,
+    "unit": "Q10 catch gain; BALANCE still uses KP/KD",
+    "group": "capture"
+  },
+  "EFILT": {
+    "index": 9,
+    "minimum": 0,
+    "maximum": 2,
+    "scale": 1,
+    "live": false,
+    "default": 1,
+    "writable": true,
+    "group": "filter",
+    "stopped_only": true
+  },
+  "EASHIFT": {
+    "index": 43,
+    "minimum": 1,
+    "maximum": 6,
+    "scale": 1,
+    "live": true,
+    "default": 3,
+    "writable": true,
+    "group": "filter",
+    "stopped_only": false
+  },
+  "EBSHIFT": {
+    "index": 60,
+    "minimum": 2,
+    "maximum": 10,
+    "scale": 1,
+    "live": true,
+    "default": 8,
+    "writable": true,
+    "group": "filter",
+    "stopped_only": false
+  }
+}

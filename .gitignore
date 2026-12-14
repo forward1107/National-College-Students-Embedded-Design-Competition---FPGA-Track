@@ -1,0 +1,11 @@
+# Gowin / build outputs
+2026GW/v22_traj/impl/
+2026GW/v22_traj/sim/build/
+*.gprj.user
+2026GW/v22_traj/transcript
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
